@@ -126,7 +126,7 @@ export default function ProductDetailClient({
             <div className="mt-6">
               <div className="flex items-center justify-between">
                 <p className="font-head text-sm uppercase tracking-widest">Size (UK)</p>
-                <p className="text-xs text-muted-foreground">UK â†” Nigeria size table</p>
+                <p className="text-xs text-muted-foreground">UK → Nigeria size table</p>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {product.sizesUk.map((s) => (
@@ -191,7 +191,7 @@ export default function ProductDetailClient({
             {/* trust row */}
             <div className="mt-8 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
               <div className="border-2 border-black bg-white p-3 flex items-center gap-2">
-                <Truck className="h-5 w-5 text-[var(--adisa-clay)]" /> 2â€“5 day delivery
+                <Truck className="h-5 w-5 text-[var(--adisa-clay)]" /> Up to 14 day delivery
               </div>
               <div className="border-2 border-black bg-white p-3 flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-[var(--adisa-green)]" /> Insured shipping
@@ -234,7 +234,7 @@ export default function ProductDetailClient({
             </div>
 
             <div>
-              <h3 className="font-head text-sm uppercase tracking-widest text-[var(--adisa-clay)]">UK â†” Nigeria size chart</h3>
+              <h3 className="font-head text-sm uppercase tracking-widest text-[var(--adisa-clay)]">UK → Nigeria size chart</h3>
               <table className="mt-2 w-full border-2 border-black text-sm">
                 <thead className="bg-[var(--adisa-ink)] text-white">
                   <tr>
