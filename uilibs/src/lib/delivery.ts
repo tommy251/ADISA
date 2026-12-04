@@ -1,5 +1,5 @@
-// ============================================================
-//  ADISA delivery fees — by Nigerian state.
+﻿// ============================================================
+//  ADISA delivery fees â€” by Nigerian state.
 //
 //  Lagos is cheapest (in-city courier). South-West neighbours are
 //  next. North and far South-South are the most expensive due to
@@ -32,12 +32,13 @@ export function deliveryFeeFor(state: string): number {
 }
 
 export function prettyDelivery(state: string): string {
-  return `₦${deliveryFeeFor(state).toLocaleString("en-NG")}`;
+  return `â‚¦${deliveryFeeFor(state).toLocaleString("en-NG")}`;
 }
 
-// Estimated working-day delivery window — purely informational
+// Estimated working-day delivery window â€” purely informational
 export function deliveryWindow(state: string): { lo: number; hi: number } {
-  if (state.toLowerCase().includes("lagos")) return { lo: 1, hi: 3 };
-  const highCost = ZONE_FEES.find((z) => z.fee >= 5000 && z.states.some((s) => s.toLowerCase() === state.toLowerCase()));
-  return highCost ? { lo: 4, hi: 5 } : { lo: 2, hi: 4 };
+  // All states: up to 14 working days
+  return { lo: 10, hi: 14 };
 }
+
+

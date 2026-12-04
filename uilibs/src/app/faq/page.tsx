@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AnimateOnView } from "@/components/site/AnimateOnView";
@@ -7,9 +7,9 @@ import {
 } from "@/components/ui/accordion";
 
 export const metadata: Metadata = {
-  title: "FAQ — ADISA ·Àdísà·",
+  title: "FAQ â€” ADISA Â·Ã€dÃ­sÃ Â·",
   description:
-    "Sizing, payments, delivery, returns — everything you need to shop ADISA men's shoes.",
+    "Sizing, payments, delivery, returns â€” everything you need to shop ADISA men's shoes.",
 };
 
 const FAQS: { q: string; a: ReactNode }[] = [
@@ -18,7 +18,7 @@ const FAQS: { q: string; a: ReactNode }[] = [
     a: (
       <p>
         We show UK sizes (e.g. <strong>UK 8</strong>) and the corresponding Nigerian / EU
-        size (UK 8 ≈ Nigeria 43) on every product page. As a rough guide: measure the longest
+        size (UK 8 â‰ˆ Nigeria 43) on every product page. As a rough guide: measure the longest
         foot in cm and add 1 cm for comfort. When in doubt, round up half a size.
       </p>
     ),
@@ -52,8 +52,8 @@ const FAQS: { q: string; a: ReactNode }[] = [
     q: "How long will delivery take?",
     a: (
       <p>
-        Lagos is 1–3 working days. South-West neighbours 2–4. South-South / South-East
-        and the FCT corridor 2–4. North-East and far North-West 4–5 days. The exact fee
+        Lagos is 1â€“3 working days. South-West neighbours 2â€“4. South-South / South-East
+        and the FCT corridor 2â€“4. North-East and far North-West 4â€“5 days. The exact fee
         for your state is shown at checkout.
       </p>
     ),
@@ -74,7 +74,7 @@ const FAQS: { q: string; a: ReactNode }[] = [
     q: "Can I return a pair?",
     a: (
       <p>
-        Yes — 7 days from delivery, unworn, in original packaging, for a full refund of
+        Yes â€” 7 days from delivery, unworn, in original packaging, for a full refund of
         the shoe. Delivery fee is non-refundable. Begin a return by emailing your order
         reference to{" "}
         <Link href="/contact" className="underline underline-offset-4">our contact page</Link>.
@@ -86,7 +86,7 @@ const FAQS: { q: string; a: ReactNode }[] = [
     a: (
       <p>
         Sourced directly from the same suppliers selling in other countries. We charge
-        a fair, transparent markup — no inflated prices, no knock-offs.
+        a fair, transparent markup â€” no inflated prices, no knock-offs.
       </p>
     ),
   },
@@ -99,7 +99,7 @@ export default function FAQPage() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <h1 className="font-head text-4xl font-extrabold sm:text-5xl">FAQ & Sizing</h1>
           <p className="mt-2 text-sm text-[var(--adisa-bone)]/80">
-            Sizes, payments, delivery and returns — answered below. Still unsure? Ask us on the{" "}
+            Sizes, payments, delivery and returns â€” answered below. Still unsure? Ask us on the{" "}
             <Link href="/contact" className="underline underline-offset-4 text-[var(--adisa-gold)]">contact page</Link>.
           </p>
         </div>
@@ -139,3 +139,4 @@ export default function FAQPage() {
     </div>
   );
 }
+

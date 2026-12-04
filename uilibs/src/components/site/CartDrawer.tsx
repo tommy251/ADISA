@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { X, Plus, Minus, ShoppingBag } from "lucide-react";
@@ -146,3 +146,4 @@ export function CartDrawer() {
     </AnimatePresence>
   );
 }
+

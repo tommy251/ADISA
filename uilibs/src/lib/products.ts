@@ -14,7 +14,7 @@ import type { Product } from "./types";
 import { convertToAdisaPrice } from "./pricing";
 
 // Image folder URL base — must match the filesystem slug exactly.
-const IMG = (slug: string, n: number) => `/products/${slug}/${String(n).padStart(2, "0")}.png`;
+const IMG = (slug: string, n: number) => `/products/${slug}/${String(n).padStart(2, "0")}.webp`;
 
 // Helper to build a [01..N] image list for a product folder.
 const ALL_IMAGES = (slug: string, count: number): string[] =>

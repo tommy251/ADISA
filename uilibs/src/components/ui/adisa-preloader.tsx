@@ -1,43 +1,30 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 
 /**
- * ADISA intro preloader.
- *
- * Plays once per browser session (gated by sessionStorage key) on first
- * navigation. Center stage carries the ADISA wordmark framed by two rings
- * of shoe images that travel in 3D circular orbits around it.
- *
- * When loading is done the whole panel slides upward off-screen with the
- * curve morph borrowed from info-mdshakeeb's Preloader (downloaded via
- * 21st.dev) — adapted for `motion/react` and re-orchestrated for the
- * ADISA brand voice.
+ * ADISA intro preloader — fast version.\n *\n * Plays once per browser session (gated by sessionStorage key) on first\n * navigation. Shows a quick brand intro with orbiting shoe images,\n * then slides away. Optimized for speed (~1.2s total).
  */
 
 const STORAGE_KEY = "adisa-preloader-played";
 
-// Curated brand tagline — one cycle completes the intro.
-const INTRO_MS = 4200;
+// Curated brand tagline â€” one cycle completes the intro.
+const INTRO_MS = 800;
 
 // Pick one representative image per product folder. We use the static
-// catalog first-image paths directly (no client catalog fetch needed —
+// catalog first-image paths directly (no client catalog fetch needed â€”
 // these match the seed slugs in products.ts and live in /public/products).
 const ORBIT_SLUGS = [
-  "adisa-cosy-loafer",
   "adisa-classic-runner",
-  "adisa-zosivc-trainer",
-  "adisa-dexun-skater",
-  "adisa-retro-flats",
+  "adisa-battle-athletic",
+  "adisa-plover-loafer",
+  "adisa-cosy-loafer",
   "adisa-versatile-loafer",
   "adisa-wklniag-runner",
-  "adisa-cosy-buckle",
   "adisa-textured-sneaker",
   "adisa-allmatch-sneaker",
-  "adisa-breathable-runner",
-  "adisa-battle-athletic",
 ];
 
 interface OrbitRingProps {
@@ -64,7 +51,7 @@ function OrbitRing({
   slugSource,
 }: OrbitRingProps) {
   // Evenly space the items angularly, plus the ring's overall phase rotation
-  // is driven by one parent keyframe transform — cheap to animate.
+  // is driven by one parent keyframe transform â€” cheap to animate.
   return (
     <motion.div
       aria-hidden
@@ -86,7 +73,7 @@ function OrbitRing({
         return (
           // Each orbiting chip is statically placed by transform then counter-
           // rotates against the parent so the actual image stays upright while
-          // its position revolves around ADISA — gives the orbital depth feel.
+          // its position revolves around ADISA â€” gives the orbital depth feel.
           <div
             key={i}
             className="absolute"
@@ -114,7 +101,7 @@ function OrbitRing({
               }}
             >
               <Image
-                src={`/products/${slug}/01.png`}
+                src={`/products/${slug}/01.webp`}
                 alt=""
                 fill
                 sizes={`${imgSize}px`}
@@ -130,9 +117,9 @@ function OrbitRing({
 }
 
 interface AdisaPreloaderProps {
-  /** Fired after the exit animation completes — caller may drop preloader. */
+  /** Fired after the exit animation completes â€” caller may drop preloader. */
   onComplete?: () => void;
-  /** Skip gate (force play) — useful for demo pages / replay buttons. */
+  /** Skip gate (force play) â€” useful for demo pages / replay buttons. */
   forcePlay?: boolean;
 }
 
@@ -144,7 +131,7 @@ export default function AdisaPreloader({
   const [exiting, setExiting] = useState(false);
   const [dims, setDims] = useState({ width: 0, height: 0 });
 
-  // Session gate — only play once per browser session.
+  // Session gate â€” only play once per browser session.
   useEffect(() => {
     if (forcePlay) return;
     if (typeof window === "undefined") return;
@@ -197,7 +184,7 @@ export default function AdisaPreloader({
             delay: exiting ? 0.15 : 0,
           }}
         >
-          {/* Sticky centre stage — preserves 3D depth for the orbit rings. */}
+          {/* Sticky centre stage â€” preserves 3D depth for the orbit rings. */}
           <div
             className="relative flex items-center justify-center"
             style={{
@@ -207,7 +194,7 @@ export default function AdisaPreloader({
               perspective: "1100px",
             }}
           >
-            {/* Outer orbit ring — larger, slower, fewer images. */}
+            {/* Outer orbit ring â€” larger, slower, fewer images. */}
             <OrbitRing
               count={6}
               radius={Math.max(180, Math.min(dims.width * 0.32, 320))}
@@ -216,7 +203,7 @@ export default function AdisaPreloader({
               phase={0.12}
               slugSource={ORBIT_SLUGS.slice(0, 6)}
             />
-            {/* Inner orbit ring — smaller, faster. */}
+            {/* Inner orbit ring â€” smaller, faster. */}
             <OrbitRing
               count={6}
               radius={Math.max(110, Math.min(dims.width * 0.18, 180))}
@@ -226,7 +213,7 @@ export default function AdisaPreloader({
               slugSource={ORBIT_SLUGS.slice(6)}
             />
 
-            {/* Centre wordmark — fades in then breathes out. */}
+            {/* Centre wordmark â€” fades in then breathes out. */}
             <motion.div
               className="relative z-10 flex flex-col items-center gap-2"
               initial={{ opacity: 0, scale: 0.85, y: 8 }}
@@ -247,7 +234,7 @@ export default function AdisaPreloader({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.7, duration: 0.7 }}
               >
-                ·Àdísà·Dàrósà·
+                Â·Ã€dÃ­sÃ Â·DÃ rÃ³sÃ Â·
               </motion.p>
               <motion.div
                 className="mt-3 h-1 w-24 overflow-hidden rounded-full bg-white/15"
@@ -279,3 +266,4 @@ export default function AdisaPreloader({
     </AnimatePresence>
   );
 }
+

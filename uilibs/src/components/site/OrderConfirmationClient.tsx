@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
@@ -74,7 +74,7 @@ export default function OrderConfirmationPage({
           <h1 className="font-head text-4xl font-extrabold sm:text-5xl">Order confirmed</h1>
           <p className="mt-2 text-sm text-[var(--adisa-bone)]/80">
             Your reference is <strong className="tracking-widest">{ref}</strong>
-            {demo && <em> · demo mode (no live gateway)</em>}
+            {demo && <em> Â· demo mode (no live gateway)</em>}
           </p>
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function OrderConfirmationPage({
         {phase === "loading" && (
           <div className="flex flex-col items-center gap-3 py-16 text-muted-foreground">
             <Clock className="h-7 w-7 animate-pulse" />
-            <p>Looking up your order…</p>
+            <p>Looking up your orderâ€¦</p>
           </div>
         )}
 
@@ -147,7 +147,7 @@ export default function OrderConfirmationPage({
               {order.items.map((i) => (
                 <li key={`${i.slug}-${i.sizeUk}-${i.color}`} className="flex justify-between">
                   <span>
-                    {i.name} · UK {i.sizeUk} · {i.color} ×{i.qty}
+                    {i.name} Â· UK {i.sizeUk} Â· {i.color} Ã—{i.qty}
                   </span>
                   <span className="font-semibold">{formatNGN(i.unitPrice * i.qty)}</span>
                 </li>
@@ -187,7 +187,7 @@ export default function OrderConfirmationPage({
           </Link>
           <p className="flex items-center gap-2 text-muted-foreground">
             <Truck className="h-4 w-4 text-[var(--adisa-clay)]" />
-            Delivery in 2–5 working days
+            Delivery in 2â€“5 working days
           </p>
         </div>
       </div>
@@ -232,3 +232,4 @@ function Row({ label, value, strong }: { label: string; value: string; strong?: 
     </div>
   );
 }
+

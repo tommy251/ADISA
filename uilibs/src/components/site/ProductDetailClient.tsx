@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, use } from "react";
 import Link from "next/link";
@@ -82,7 +82,7 @@ export default function ProductDetailClient({
                 ))}
               </div>
               <span className="text-sm text-muted-foreground">
-                {product.rating.toFixed(1)} · {product.reviews} reviews
+                {product.rating.toFixed(1)} Â· {product.reviews} reviews
               </span>
             </div>
 
@@ -92,7 +92,7 @@ export default function ProductDetailClient({
               </span>
             </div>
             <p className="mt-1 text-xs uppercase tracking-widest text-[var(--adisa-green)]">
-              Fair price · card and crypto accepted
+              Fair price Â· card and crypto accepted
             </p>
 
             <p className="mt-6 text-base leading-7 text-muted-foreground">
@@ -126,7 +126,7 @@ export default function ProductDetailClient({
             <div className="mt-6">
               <div className="flex items-center justify-between">
                 <p className="font-head text-sm uppercase tracking-widest">Size (UK)</p>
-                <p className="text-xs text-muted-foreground">UK ↔ Nigeria size table</p>
+                <p className="text-xs text-muted-foreground">UK â†” Nigeria size table</p>
               </div>
               <div className="mt-2 flex flex-wrap gap-2">
                 {product.sizesUk.map((s) => (
@@ -153,7 +153,7 @@ export default function ProductDetailClient({
             {/* qty + add */}
             <div className="mt-8 flex items-center gap-4">
               <div className="flex items-center border-2 border-black bg-white">
-                <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-3 py-2 text-lg" aria-label="Decrease">−</button>
+                <button onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-3 py-2 text-lg" aria-label="Decrease">âˆ’</button>
                 <span className="px-4 font-head text-lg font-bold">{qty}</span>
                 <button onClick={() => setQty((q) => Math.min(10, q + 1))} className="px-3 py-2 text-lg" aria-label="Increase">+</button>
               </div>
@@ -191,7 +191,7 @@ export default function ProductDetailClient({
             {/* trust row */}
             <div className="mt-8 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
               <div className="border-2 border-black bg-white p-3 flex items-center gap-2">
-                <Truck className="h-5 w-5 text-[var(--adisa-clay)]" /> 2–5 day delivery
+                <Truck className="h-5 w-5 text-[var(--adisa-clay)]" /> 2â€“5 day delivery
               </div>
               <div className="border-2 border-black bg-white p-3 flex items-center gap-2">
                 <ShieldCheck className="h-5 w-5 text-[var(--adisa-green)]" /> Insured shipping
@@ -234,7 +234,7 @@ export default function ProductDetailClient({
             </div>
 
             <div>
-              <h3 className="font-head text-sm uppercase tracking-widest text-[var(--adisa-clay)]">UK ↔ Nigeria size chart</h3>
+              <h3 className="font-head text-sm uppercase tracking-widest text-[var(--adisa-clay)]">UK â†” Nigeria size chart</h3>
               <table className="mt-2 w-full border-2 border-black text-sm">
                 <thead className="bg-[var(--adisa-ink)] text-white">
                   <tr>
@@ -249,7 +249,7 @@ export default function ProductDetailClient({
                       className={uk === sizeUk ? "bg-[var(--adisa-bone)]" : "odd:bg-white even:bg-zinc-50"}
                     >
                       <td className="border-t border-black/30 px-3 py-2 font-bold">
-                        {uk} {uk === sizeUk && <span className="text-[var(--adisa-clay)]"> ← selected</span>}
+                        {uk} {uk === sizeUk && <span className="text-[var(--adisa-clay)]"> â† selected</span>}
                       </td>
                       <td className="border-t border-black/30 px-3 py-2">{uk + 35}</td>
                     </tr>
@@ -277,3 +277,4 @@ export default function ProductDetailClient({
     </div>
   );
 }
+

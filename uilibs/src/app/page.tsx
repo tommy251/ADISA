@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck, Star, Tag } from "lucide-react";
 import { getAllProducts, getFeaturedProducts, getProductBySlug, categoryLabel } from "@/lib/catalog";
@@ -24,10 +24,10 @@ const HERO_SLUGS = ["adisa-classic-runner", "adisa-battle-athletic", "adisa-plov
 const TRUST_ITEMS = [
   "Card & Crypto payments",
   "Insured delivery to all 36 states + FCT",
-  "Fair pricing — no hidden markups",
+  "Fair pricing â€” no hidden markups",
   "Real photos of real shoes",
-  "UK ↔ Nigeria sizes shown",
-  "Named for Darosa · grace under foot",
+  "UK â†” Nigeria sizes shown",
+  "Named for Darosa Â· grace under foot",
 ];
 
 export default async function HomePage() {
@@ -53,7 +53,7 @@ export default async function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:py-28">
           <AnimateOnView>
             <span className="inline-flex items-center gap-2 border-2 border-black bg-white px-3 py-1 font-head text-xs uppercase tracking-widest text-[var(--adisa-clay)] shadow-[3px_3px_0_#000]">
-              <Tag className="h-3.5 w-3.5" /> ₦20,000 — ₦35,000 only
+              <Tag className="h-3.5 w-3.5" /> â‚¦20,000 â€” â‚¦35,000 only
             </span>
             <h1 className="mt-6 font-head text-5xl font-extrabold leading-[1.05] font-sans sm:text-6xl lg:text-7xl">
               <span className="block">Men&rsquo;s shoes,</span>
@@ -62,9 +62,9 @@ export default async function HomePage() {
             </h1>
             <p className="mt-6 max-w-lg text-base leading-8 text-muted-foreground">
               Premium sneakers, formal, boots, loafers & sandals. Same quality
-              you see elsewhere at a premium — ADISA brings them to you for
-              <strong className="text-foreground"> ₦20k – ₦35k</strong>. Card and
-              crypto accepted. Delivery in 2–5 working days.
+              you see elsewhere at a premium â€” ADISA brings them to you for
+              <strong className="text-foreground"> â‚¦20k â€“ â‚¦35k</strong>. Card and
+              crypto accepted. Delivery in 2â€“5 working days.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
@@ -98,7 +98,7 @@ export default async function HomePage() {
             </div>
           </AnimateOnView>
 
-          {/* Hero collage of 3 shoes — each wrapped in 3D tilt + scroll parallax. */}
+          {/* Hero collage of 3 shoes â€” each wrapped in 3D tilt + scroll parallax. */}
           <div className="relative grid grid-cols-2 gap-3 sm:gap-4 lg:h-[560px]" style={{ perspective: "1200px" }}>
             {heroProducts.map((p, i) => (
               <Tilt
@@ -122,7 +122,7 @@ export default async function HomePage() {
               href="/shop?category=sneakers"
               className="mt-auto justify-center"
             >
-              See all sneakers →
+              See all sneakers â†’
             </ShimmerLink>
           </div>
         </div>
@@ -142,7 +142,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============================ CATEGORIES — scrolling orbit of all images ============================ */}
+      {/* ============================ CATEGORIES â€” scrolling orbit of all images ============================ */}
       <section className="border-b-2 border-black py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <AnimateOnView>
@@ -154,7 +154,7 @@ export default async function HomePage() {
                 <h2 className="mt-2 font-head text-4xl font-extrabold">Every shoe. Every angle. Every step.</h2>
               </div>
               <Link href="/shop" className="hidden border-2 border-black bg-white px-4 py-2 text-sm font-semibold shadow-[3px_3px_0_#000] sm:inline-block">
-                View all →
+                View all â†’
               </Link>
             </div>
           </AnimateOnView>
@@ -193,22 +193,22 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ============================ WHY US BANNER — 3D floating ============================ */}
+      {/* ============================ WHY US BANNER â€” 3D floating ============================ */}
       <section className="border-y-2 border-black bg-[var(--adisa-ink)] py-16 text-[var(--adisa-bone)]">
         <WhyUsFloating />
       </section>
 
-      {/* ============================ ALL PRODUCTS MARQUEE ============================ */}
+      {/* ============================ ALL PRODUCTS MARQUEE (limited to 20) ============================ */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <AnimateOnView>
             <h2 className="font-head text-4xl font-extrabold">More shoes, more steps</h2>
-            <p className="mt-2 text-muted-foreground">A scrolling wall of every shoe we ship right now.</p>
+            <p className="mt-2 text-muted-foreground">A scrolling selection of shoes we ship right now.</p>
           </AnimateOnView>
         </div>
         <div className="relative mt-10">
-          <Marquee pauseOnHover reverse className="[--duration:60s] [--gap:1.5rem]">
-            {all.map((p) => (
+          <Marquee pauseOnHover reverse repeat={2} className="[--duration:45s] [--gap:1.5rem]">
+            {all.slice(0, 20).map((p) => (
               <Link
                 href={`/shop/${p.slug}`}
                 key={p.slug}
@@ -222,6 +222,7 @@ export default async function HomePage() {
                       fill
                       sizes="260px"
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
                     />
                   </div>
                   <div className="px-3 py-2">
@@ -246,7 +247,7 @@ export default async function HomePage() {
               Named for a man who gave when he had a lot.
             </h2>
             <p className="mt-4 text-base leading-7 text-muted-foreground">
-              <em>Àdísà</em> was my grandfather. They called him <strong>Darosa</strong> —
+              <em>Ã€dÃ­sÃ </em> was my grandfather. They called him <strong>Darosa</strong> â€”
               the one who carried grace. I never met him; I was the last born. But
               his footsteps can still be felt. This shop is a quiet thanks for him,
               and a fair hand to every Nigerian man walking through Sepage, Surulere,
@@ -263,9 +264,9 @@ export default async function HomePage() {
             <div className="border-2 border-black bg-white p-8 shadow-[8px_8px_0_#000]">
               <ShieldCheck className="h-10 w-10 text-[var(--adisa-green)]" />
               <blockquote className="mt-4 font-head text-xl font-semibold leading-snug">
-                &ldquo;Carry the silence of grace — Darosa lives in every step.&rdquo;
+                &ldquo;Carry the silence of grace â€” Darosa lives in every step.&rdquo;
               </blockquote>
-              <p className="mt-3 text-sm text-muted-foreground">— ADISA ·Àdísà·</p>
+              <p className="mt-3 text-sm text-muted-foreground">â€” ADISA Â·Ã€dÃ­sÃ Â·</p>
             </div>
           </AnimateOnView>
         </div>
@@ -292,3 +293,4 @@ export default async function HomePage() {
     </div>
   );
 }
+

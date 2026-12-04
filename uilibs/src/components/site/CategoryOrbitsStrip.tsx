@@ -8,10 +8,10 @@ import type { Product, ProductCategory } from "@/lib/types";
 
 
 /**
- * Categories strip — for each category, auto-scrolls EVERY image
- * (imagePath + extraImages) of EVERY product in that category, in one
- * big horizontal Marquee. Images use object-contain so different sizes
- * and shapes stay immersive instead of getting cropped.
+ * Categories strip — for each category, auto-scrolls ONE main image
+ * (imagePath) per product in that category. This keeps the homepage
+ * lightweight (~12-15 images per category instead of 50-100+).
+ * Images use object-contain so different shapes stay immersive.
  */
 export function CategoryOrbitsStrip({
   products,
@@ -23,10 +23,11 @@ export function CategoryOrbitsStrip({
   return (
     <div className="space-y-10">
       {categories.map((cat, catIdx) => {
-        // All images (imagePath + extraImages) of every product in this category, flattened.
+        // Only use the MAIN image (imagePath) per product - not extraImages.
+        // This drastically reduces the number of images loaded on the homepage.
         const allImgs = products
           .filter((p) => p.category === cat)
-          .flatMap((p) => [p.imagePath, ...p.extraImages]);
+          .map((p) => p.imagePath);
 
         if (allImgs.length === 0) return null;
 
@@ -54,7 +55,9 @@ export function CategoryOrbitsStrip({
               <Marquee
                 pauseOnHover
                 reverse={reverse}
-                className="[--duration:55s] [--gap:0.75rem]"
+                // Use 2 repeats instead of 4 - only need 2 for seamless CSS loop
+                repeat={2}
+                className="[--duration:40s] [--gap:1rem]"
               >
                 {allImgs.map((src, i) => (
                   <Link
@@ -64,11 +67,12 @@ export function CategoryOrbitsStrip({
                   >
                     <Image
                       src={src}
-                      alt={`${categoryLabel(cat)} style ${i + 1}`}
+                      alt={`${categoryLabel(cat)} shoe ${i + 1}`}
                       fill
                       sizes="160px"
                       // object-contain preserves every image's natural shape instead of cropping.
                       className="object-contain p-1"
+                      loading="lazy"
                     />
                   </Link>
                 ))}
